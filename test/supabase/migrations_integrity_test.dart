@@ -79,5 +79,23 @@ void main() {
       expect(bucketSql, contains('voice_clips_insert_scoped'));
       expect(bucketSql, contains('voice_clips_delete_owner'));
     });
+
+    test('verifies alarm push webhook migration and Edge Functions', () {
+      final pushSql = File('supabase/migrations/202612200004_alarm_push_webhooks.sql')
+          .readAsStringSync();
+      expect(pushSql, contains('ALTER TABLE public.alarm_push_rate_log ENABLE ROW LEVEL SECURITY;'));
+
+      final dispatchTs = File('supabase/functions/dispatch-alarm-push/index.ts')
+          .readAsStringSync();
+      expect(dispatchTs, contains('SIGNED_URL_TTL_SECONDS = 900'));
+      expect(dispatchTs, contains('GROUP_BURST_LIMIT_PER_MIN = 20'));
+      expect(dispatchTs, contains('quick_reply'));
+      expect(dispatchTs, contains('timingSafeEqual'));
+
+      final cleanupTs = File('supabase/functions/cleanup-expired-voice-clips/index.ts')
+          .readAsStringSync();
+      expect(cleanupTs, contains('7 * 24 * 60 * 60 * 1000'));
+      expect(cleanupTs, contains('timingSafeEqual'));
+    });
   });
 }
