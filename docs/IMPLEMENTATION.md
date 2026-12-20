@@ -137,4 +137,4 @@ Every week closes only when:
 - [ ] `supabase` `get_advisors` and RLS tests confirm zero unauthorized data access.
 - [ ] `flutter_a11y_agent` reports zero WCAG 2.2 AA violations on modified UI.
 - [ ] `egm-drift-report` confirms zero divergence from [DATABASE_SCHEMA.md](file:///d:/Program/Gravity/personal-projects/Random-Idea/docs/DATABASE_SCHEMA.md), [APP_FLOW.md](file:///d:/Program/Gravity/personal-projects/Random-Idea/docs/APP_FLOW.md), [GLOSSARY.md](file:///d:/Program/Gravity/personal-projects/Random-Idea/GLOSSARY.md), and `docs/adr/0001`–`0006`.
-- [ ] Clean secret check (`git status` / `.gitignore` verified for public repo), committed to `main`, tagged (`week-1`..`week-4`), and pushed to GitHub (`git push origin main --follow-tags`).
+- [ ] Clean secret check (`git status` / `.gitignore` verified for public repo), pushed on branch `week-N` (`git push -u origin week-N`), merged to `main` (`--no-ff`), tagged `week-N`, and pushed (`git push origin main --follow-tags`) before branching `week-(N+1)` from `main`.

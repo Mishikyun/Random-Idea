@@ -125,6 +125,7 @@ shared_dailies/
   3. Any schema/RLS/Edge Function change passes Supabase `get_advisors` + Strix API/security verification.
   4. Any UI change passes `flutter_a11y_agent` accessibility checks.
   5. Canonical docs ([DATABASE_SCHEMA.md](file:///d:/Program/Gravity/personal-projects/Random-Idea/docs/DATABASE_SCHEMA.md), [APP_FLOW.md](file:///d:/Program/Gravity/personal-projects/Random-Idea/docs/APP_FLOW.md), [TECHNICAL_REQUIREMENTS.md](file:///d:/Program/Gravity/personal-projects/Random-Idea/docs/TECHNICAL_REQUIREMENTS.md), [GLOSSARY.md](file:///d:/Program/Gravity/personal-projects/Random-Idea/GLOSSARY.md)) match the code (`egm-drift-report` clean).
-- **Weekly Milestone Release & GitHub Push:**
-  - Canonical remote: `origin` -> `https://github.com/Mishikyun/Random-Idea.git` (`main`, public repository — double-check `git status` and `.gitignore` for zero tracked secrets before every push).
-  - Upon passing a week's Review -> QA -> Fix gate, commit cleanly to `main`, create an annotated tag (`week-1`, `week-2`, `week-3`, `week-4`), and run `git push origin main --follow-tags`.
+- **Weekly Milestone Release & GitHub Push (Option A):**
+  - Canonical remote: `origin` -> `https://github.com/Mishikyun/Random-Idea.git` (`main`, public repository — verify `git status` and `.gitignore` for zero tracked secrets before every push).
+  - Start each week on a dedicated branch from `main`: `git checkout main; git checkout -b week-N` (`week-1` through `week-4`).
+  - Upon passing that week's full Review -> QA -> Fix gate: push the branch (`git push -u origin week-N`), merge cleanly into `main` (`git checkout main; git merge --no-ff week-N`), create an annotated tag (`git tag -a week-N -m "Complete Week N"`), and push `main` + tags (`git push origin main --follow-tags`), keeping the remote `week-N` branch intact for history before branching `week-(N+1)` from `main`.
