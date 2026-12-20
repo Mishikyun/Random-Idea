@@ -22,13 +22,14 @@ Visual, typographic, component, motion, and accessibility specification for **Sh
 | `textPrimary` | `#1F1B18` | `#F5EFE8` | Titles, times, alarm overlay headline (`>= 12:1` contrast) |
 | `textSecondary` | `#635B53` | `#B8AEA3` | Creator attribution, metadata (`>= 4.5:1` contrast) |
 | `borderHairline` | `#E6DED2` | `#36302B` | 1px card/divider strokes |
-| `accentPrimary` | `#D96B43` | `#E87D55` | Primary CTA, FAB, active voice waveform |
+| `borderControl` | `#8C8177` | `#7A7269` | Interactive input/button boundaries (`>= 3.0:1` non-text contrast) |
+| `accentPrimary` | `#B84B24` | `#E87D55` | Primary CTA, FAB, active voice waveform (`>= 4.5:1` with `accentPrimaryOn`) |
 | `accentPrimaryOn` | `#FFFFFF` | `#161412` | Text/icons on primary accent |
-| `statusSynced` | `#2E7D5B` | `#52B788` | *"Synced to their phone ✓"* badge |
-| `statusWarning` | `#B86B1B` | `#E09F3E` | *"Waiting for connection..."* / *"Pending approval"* |
+| `statusSynced` | `#287051` | `#52B788` | *"Synced to their phone ✓"* badge |
+| `statusWarning` | `#9E5914` | `#E09F3E` | *"Waiting for connection..."* / *"Pending approval"* |
 | `statusDanger` | `#C23B3B` | `#E56B6F` | Declined, Missed Alarm, Delete Account, recording limit |
-| `batteryFullSend` | `#2E7D5B` | `#52B788` | **Full Send** pill accent & soft tint (`12%` alpha) |
-| `batteryNormal` | `#C27D24` | `#E09F3E` | **Normal** pill accent & soft tint (`12%` alpha) |
+| `batteryFullSend` | `#287051` | `#52B788` | **Full Send** pill accent & soft tint (`12%` alpha) |
+| `batteryNormal` | `#9A5D12` | `#E09F3E` | **Normal** pill accent & soft tint (`12%` alpha) |
 | `batterySurvival` | `#6D5B8E` | `#A594C9` | **Survival Mode** pill, fallback note callout tint |
 | `alarmScrim` | `#161412` | `#12100E` | Full-Screen Alarm Overlay backdrop (nightstand-safe dark) |
 
