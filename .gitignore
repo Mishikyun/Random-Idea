@@ -1,0 +1,39 @@
+# Secrets & Credentials (Public Repository Protection)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.keystore
+android/key.properties
+serviceAccountKey.json
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Flutter / Dart / Build Artifacts
+.dart_tool/
+.packages
+.pub-cache/
+build/
+coverage/
+.flutter-plugins
+.flutter-plugins-dependencies
+android/.gradle/
+ios/Pods/
+ios/.symlinks/
+macos/Flutter/ephemeral/
+windows/flutter/ephemeral/
+linux/flutter/ephemeral/
+
+# Supabase Local & Temp
+supabase/.temp/
+supabase/.branches/
+
+# IDE & OS
+.idea/
+.vscode/*.log
+.DS_Store
+Thumbs.db
