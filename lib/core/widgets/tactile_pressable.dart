@@ -4,7 +4,8 @@ import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
 
 /// Accessible pressable primitive meeting WCAG 2.2 AA (>= 44x44 logical px),
-/// visible high-contrast focus ring on any background, 0.97 press scale, and reduced-motion support.
+/// visible high-contrast focus ring without layout shift, 0.97 press scale,
+/// and reduced-motion support.
 class TactilePressable extends StatefulWidget {
   const TactilePressable({
     super.key,
@@ -65,7 +66,6 @@ class _TactilePressableState extends State<TactilePressable> {
       button: true,
       enabled: enabled,
       label: widget.semanticLabel,
-      excludeSemantics: widget.semanticLabel != null,
       child: ConstrainedBox(
         constraints: BoxConstraints(
           minWidth: widget.minWidth,
@@ -80,7 +80,7 @@ class _TactilePressableState extends State<TactilePressable> {
                 )
               : const BoxDecoration(),
           child: Padding(
-            padding: _focused ? const EdgeInsets.all(2) : EdgeInsets.zero,
+            padding: const EdgeInsets.all(2),
             child: Opacity(
               opacity: enabled ? 1.0 : 0.55,
               child: AnimatedScale(
@@ -110,7 +110,10 @@ class _TactilePressableState extends State<TactilePressable> {
                     },
                     child: Padding(
                       padding: widget.padding,
-                      child: Center(widthFactor: 1, child: widget.child),
+                      child: ExcludeSemantics(
+                        excluding: widget.semanticLabel != null,
+                        child: Center(widthFactor: 1, child: widget.child),
+                      ),
                     ),
                   ),
                 ),

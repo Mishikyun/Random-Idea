@@ -11,6 +11,8 @@ import '../features/auth/presentation/auth_screen.dart';
 import '../features/auth/presentation/profile_setup_screen.dart';
 import '../features/dailies/presentation/daily_editor_sheet.dart';
 import '../features/groups/presentation/group_onboarding_screen.dart';
+import '../features/guardrails/presentation/guardrails_settings_screen.dart';
+import '../features/guardrails/presentation/pending_approvals_screen.dart';
 import '../features/timeline/presentation/timeline_screen.dart';
 
 class AppRouter {
@@ -105,16 +107,29 @@ class AppRouter {
         ),
         GoRoute(
           path: '/settings/guardrails',
-          builder: (context, state) => const _WeekPlaceholderScreen(
-            title: 'Guardrails & Settings',
-            subtitle: 'Implemented in Week 4.',
+          builder: (context, state) => GuardrailsSettingsScreen(
+            activeDeviceName: 'This device',
+            isThisPhoneActiveDevice: true,
+            timezone: 'UTC',
+            quietHoursEnabled: false,
+            quietHoursStart: '22:30',
+            quietHoursEnd: '07:00',
+            inviteCode: 'ABCD-2345',
+            memberCount: 1,
+            permissions: const [],
+            onMakeThisMyAlarmDevice: () {},
+            onToggleQuietHours: (_) {},
+            onToggleSenderPermission: (_, _) {},
+            onLeaveGroup: () => context.go('/onboarding/group'),
+            onDeleteAccount: () async => context.go('/auth'),
           ),
         ),
         GoRoute(
           path: '/approvals',
-          builder: (context, state) => const _WeekPlaceholderScreen(
-            title: 'Pending Approvals',
-            subtitle: 'Implemented in Week 4.',
+          builder: (context, state) => PendingApprovalsScreen(
+            pendingItems: const [],
+            onAccept: (_) async {},
+            onDecline: (_) async {},
           ),
         ),
       ],
