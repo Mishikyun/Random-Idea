@@ -4,7 +4,7 @@ import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
 
 /// Accessible pressable primitive meeting WCAG 2.2 AA (>= 44x44 logical px),
-/// visible high-contrast focus ring, 0.97 press scale, and reduced-motion support.
+/// visible high-contrast focus ring on any background, 0.97 press scale, and reduced-motion support.
 class TactilePressable extends StatefulWidget {
   const TactilePressable({
     super.key,
@@ -57,7 +57,7 @@ class _TactilePressableState extends State<TactilePressable> {
     final ShapeBorder shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(widget.borderRadius),
       side: _focused
-          ? BorderSide(color: colors.accentPrimary, width: 2)
+          ? BorderSide(color: colors.accentPrimaryOn, width: 2)
           : (widget.side ?? BorderSide.none),
     );
 
@@ -71,35 +71,48 @@ class _TactilePressableState extends State<TactilePressable> {
           minWidth: widget.minWidth,
           minHeight: widget.minHeight,
         ),
-        child: Opacity(
-          opacity: enabled ? 1.0 : 0.55,
-          child: AnimatedScale(
-            scale: scale,
-            duration:
-                disableAnimations ? Duration.zero : motion.pressDuration,
-            curve: motion.easeOutCurve,
-            child: Material(
-              color: widget.backgroundColor ?? Colors.transparent,
-              shape: shape,
-              child: InkWell(
-                focusNode: widget.focusNode,
-                autofocus: widget.autofocus,
-                customBorder: shape,
-                splashFactory: disableAnimations ? NoSplash.splashFactory : null,
-                onTap: widget.onPressed,
-                onFocusChange: (value) {
-                  if (mounted) {
-                    setState(() => _focused = value);
-                  }
-                },
-                onHighlightChanged: (value) {
-                  if (mounted) {
-                    setState(() => _pressed = value);
-                  }
-                },
-                child: Padding(
-                  padding: widget.padding,
-                  child: Center(widthFactor: 1, child: widget.child),
+        child: DecoratedBox(
+          decoration: _focused
+              ? BoxDecoration(
+                  borderRadius:
+                      BorderRadius.circular(widget.borderRadius + 2),
+                  border: Border.all(color: colors.textPrimary, width: 2),
+                )
+              : const BoxDecoration(),
+          child: Padding(
+            padding: _focused ? const EdgeInsets.all(2) : EdgeInsets.zero,
+            child: Opacity(
+              opacity: enabled ? 1.0 : 0.55,
+              child: AnimatedScale(
+                scale: scale,
+                duration:
+                    disableAnimations ? Duration.zero : motion.pressDuration,
+                curve: motion.easeOutCurve,
+                child: Material(
+                  color: widget.backgroundColor ?? Colors.transparent,
+                  shape: shape,
+                  child: InkWell(
+                    focusNode: widget.focusNode,
+                    autofocus: widget.autofocus,
+                    customBorder: shape,
+                    splashFactory:
+                        disableAnimations ? NoSplash.splashFactory : null,
+                    onTap: widget.onPressed,
+                    onFocusChange: (value) {
+                      if (mounted) {
+                        setState(() => _focused = value);
+                      }
+                    },
+                    onHighlightChanged: (value) {
+                      if (mounted) {
+                        setState(() => _pressed = value);
+                      }
+                    },
+                    child: Padding(
+                      padding: widget.padding,
+                      child: Center(widthFactor: 1, child: widget.child),
+                    ),
+                  ),
                 ),
               ),
             ),

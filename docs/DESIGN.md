@@ -77,7 +77,7 @@ Visual, typographic, component, motion, and accessibility specification for **Sh
   - Left time rail (`timeTabular`, rendered in viewer's local timezone) + vertical hairline connector.
   - Card header: Subtle **`Personal`** (lock vector icon) or **`<Group>`** pill + creator attribution (*"Former Member"* if deleted).
   - Card body: Title, alarm type vector icon (Silent / Ping / Voice — never emoji-as-icons), note preview, checklist progress (`2/4 done`), inline **Play Voice Clip** control (or muted *"Voice clip expired"* label after 7 days), and latest **Quick Reply** preview.
-  - Survival Mode active state: Non-essential cards (`is_essential = false`) animate smoothly to `opacity: 0.42`; cards with `fallback_note_text` display a soft `batterySurvival` tinted inset banner.
+  - Survival Mode active state: Non-essential cards (`is_essential = false`) switch to `bgSurfaceElevated` with a `"Non-essential in Survival Mode"` badge (preserving `>= 4.5:1` WCAG contrast on all text and interactive controls); cards with `fallback_note_text` display a soft `batterySurvival` tinted inset banner.
   - Footer: Single-recipient status or expandable multi-recipient aggregate badge (*"2/3 synced ✓"*) + overflow menu with **"Duplicate for tomorrow"**.
 - **Floating Action Button (`+`):** `56x56px` circular `accentPrimary` FAB at bottom-right; tap opens Create Daily modal, long-press enters hold-to-record **Voice Alarm** directly.
 

@@ -4,9 +4,14 @@ import 'package:go_router/go_router.dart';
 import '../core/config/app_config.dart';
 import '../core/theme/app_motion.dart';
 import '../core/theme/app_theme.dart';
+import '../features/alarms/domain/alarm_models.dart';
+import '../features/alarms/presentation/alarm_overlay_screen.dart';
+import '../features/auth/domain/user_profile.dart';
 import '../features/auth/presentation/auth_screen.dart';
 import '../features/auth/presentation/profile_setup_screen.dart';
+import '../features/dailies/presentation/daily_editor_sheet.dart';
 import '../features/groups/presentation/group_onboarding_screen.dart';
+import '../features/timeline/presentation/timeline_screen.dart';
 
 class AppRouter {
   const AppRouter._();
@@ -44,36 +49,59 @@ class AppRouter {
           path: '/onboarding/permissions',
           builder: (context, state) => const _WeekPlaceholderScreen(
             title: 'Alarm & Notification Permissions',
-            subtitle: 'Implemented in Week 2.',
+            subtitle: 'Configured in Week 4 guardrails.',
           ),
         ),
         GoRoute(
           path: '/timeline',
-          builder: (context, state) => const _WeekPlaceholderScreen(
-            title: 'Unified Timeline',
-            subtitle: 'Implemented in Week 2.',
+          builder: (context, state) => TimelineScreen(
+            groups: const [],
+            dailies: const [],
+            currentBatteryMode: BatteryMode.normal,
+            pendingApprovalCount: 0,
+            anchorToday: DateTime.now(),
+            onBatteryModeTap: () {},
+            onOpenPendingApprovals: () => context.push('/approvals'),
+            onOpenSettings: () => context.push('/settings/guardrails'),
+            onCreateDaily: () => context.push('/dailies/new'),
+            onQuickVoiceAlarm: () => context.push('/dailies/new'),
+            onOpenDaily: (daily) => context.push('/dailies/${daily.id}/edit'),
+            onDuplicateDailyForTomorrow: (_) {},
           ),
         ),
         GoRoute(
           path: '/dailies/new',
-          builder: (context, state) => const _WeekPlaceholderScreen(
-            title: 'New Daily',
-            subtitle: 'Implemented in Week 2.',
+          builder: (context, state) => DailyEditorSheet(
+            isCreator: true,
+            availableGroupNames: const {},
+            onSave: (_) async => context.pop(),
           ),
         ),
         GoRoute(
           path: '/dailies/:id/edit',
-          builder: (context, state) => _WeekPlaceholderScreen(
-            title: 'Edit Daily ${state.pathParameters['id'] ?? ''}',
-            subtitle: 'Implemented in Week 2.',
+          builder: (context, state) => DailyEditorSheet(
+            isCreator: true,
+            availableGroupNames: const {},
+            onSave: (_) async => context.pop(),
           ),
         ),
         GoRoute(
           path: '/alarm/:dailyId',
-          builder: (context, state) => _WeekPlaceholderScreen(
-            title: 'Voice Alarm ${state.pathParameters['dailyId'] ?? ''}',
-            subtitle: 'Implemented in Week 2.',
-          ),
+          builder: (context, state) {
+            final dailyId = state.pathParameters['dailyId'] ?? 'unknown';
+            return AlarmOverlayScreen(
+              alarm: ScheduledAlarmRequest(
+                dailyId: dailyId,
+                title: 'Shared Daily Alarm',
+                senderName: 'Member',
+                scheduledAt: DateTime.now(),
+              ),
+              isSurvivalMode: false,
+              onDismiss: () async => context.go('/timeline'),
+              onSnooze: () async => context.go('/timeline'),
+              onSendQuickReply: (_) async {},
+            );
+          },
         ),
         GoRoute(
           path: '/settings/guardrails',
