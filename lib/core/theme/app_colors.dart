@@ -47,7 +47,7 @@ class AppColors extends ThemeExtension<AppColors> {
     textSecondary: Color(0xFF635B53),
     borderHairline: Color(0xFFE6DED2),
     borderControl: Color(0xFF8C8177),
-    accentPrimary: Color(0xFFB84B24),
+    accentPrimary: Color(0xFFB44821),
     accentPrimaryOn: Color(0xFFFFFFFF),
     statusSynced: Color(0xFF287051),
     statusWarning: Color(0xFF9E5914),

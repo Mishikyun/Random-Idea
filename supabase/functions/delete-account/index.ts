@@ -68,7 +68,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
       .filter((p: string | null): p is string => Boolean(p));
 
     if (clipPaths.length > 0) {
-      await adminClient.storage.from('voice-clips').remove(clipPaths);
+      const { error: removeClipsErr } = await adminClient.storage
+        .from('voice-clips')
+        .remove(clipPaths);
+      if (removeClipsErr) throw removeClipsErr;
     }
 
     // 2. Hard-delete Personal Dailies (group_id IS NULL)
@@ -105,13 +108,18 @@ Deno.serve(async (req: Request): Promise<Response> => {
     if (anonymizePastErr) throw anonymizePastErr;
 
     // 5. Purge personal alarm permissions
-    await adminClient
+    const { error: permsErr } = await adminClient
       .from('member_alarm_permissions')
       .delete()
       .or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`);
+    if (permsErr) throw permsErr;
 
     // 6. Remove from all groups (triggers handle_group_member_departure for owner succession / empty delete)
-    await adminClient.from('group_members').delete().eq('user_id', user.id);
+    const { error: groupMembersErr } = await adminClient
+      .from('group_members')
+      .delete()
+      .eq('user_id', user.id);
+    if (groupMembersErr) throw groupMembersErr;
 
     // 7. Delete auth user (cascades public.users & sets remaining FK references to NULL)
     const { error: deleteAuthErr } = await adminClient.auth.admin.deleteUser(user.id);

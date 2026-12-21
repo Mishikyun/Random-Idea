@@ -12,6 +12,9 @@ class TactilePressable extends StatefulWidget {
     required this.onPressed,
     required this.child,
     this.semanticLabel,
+    this.selected,
+    this.checked,
+    this.expanded,
     this.borderRadius = AppSpacing.radiusMd,
     this.backgroundColor,
     this.side,
@@ -28,6 +31,9 @@ class TactilePressable extends StatefulWidget {
   final VoidCallback? onPressed;
   final Widget child;
   final String? semanticLabel;
+  final bool? selected;
+  final bool? checked;
+  final bool? expanded;
   final double borderRadius;
   final Color? backgroundColor;
   final BorderSide? side;
@@ -65,32 +71,35 @@ class _TactilePressableState extends State<TactilePressable> {
     return Semantics(
       button: true,
       enabled: enabled,
+      selected: widget.selected,
+      checked: widget.checked,
+      expanded: widget.expanded,
       label: widget.semanticLabel,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          minWidth: widget.minWidth,
-          minHeight: widget.minHeight,
-        ),
-        child: DecoratedBox(
-          decoration: _focused
-              ? BoxDecoration(
-                  borderRadius:
-                      BorderRadius.circular(widget.borderRadius + 2),
-                  border: Border.all(color: colors.textPrimary, width: 2),
-                )
-              : const BoxDecoration(),
-          child: Padding(
-            padding: const EdgeInsets.all(2),
-            child: Opacity(
-              opacity: enabled ? 1.0 : 0.55,
-              child: AnimatedScale(
-                scale: scale,
-                duration:
-                    disableAnimations ? Duration.zero : motion.pressDuration,
-                curve: motion.easeOutCurve,
-                child: Material(
-                  color: widget.backgroundColor ?? Colors.transparent,
-                  shape: shape,
+      child: DecoratedBox(
+        decoration: _focused
+            ? BoxDecoration(
+                borderRadius:
+                    BorderRadius.circular(widget.borderRadius + 2),
+                border: Border.all(color: colors.textPrimary, width: 2),
+              )
+            : const BoxDecoration(),
+        child: Padding(
+          padding: const EdgeInsets.all(2),
+          child: Opacity(
+            opacity: enabled ? 1.0 : 0.55,
+            child: AnimatedScale(
+              scale: scale,
+              duration:
+                  disableAnimations ? Duration.zero : motion.pressDuration,
+              curve: motion.easeOutCurve,
+              child: Material(
+                color: widget.backgroundColor ?? Colors.transparent,
+                shape: shape,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minWidth: widget.minWidth,
+                    minHeight: widget.minHeight,
+                  ),
                   child: InkWell(
                     focusNode: widget.focusNode,
                     autofocus: widget.autofocus,

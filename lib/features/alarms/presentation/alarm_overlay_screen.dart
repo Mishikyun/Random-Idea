@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/config/app_config.dart';
@@ -15,6 +17,7 @@ class AlarmOverlayScreen extends StatefulWidget {
     required this.onDismiss,
     required this.onSnooze,
     required this.onSendQuickReply,
+    this.onStartAudioPlayback,
   });
 
   final ScheduledAlarmRequest alarm;
@@ -22,6 +25,7 @@ class AlarmOverlayScreen extends StatefulWidget {
   final Future<void> Function() onDismiss;
   final Future<void> Function() onSnooze;
   final Future<void> Function(String message) onSendQuickReply;
+  final VoidCallback? onStartAudioPlayback;
 
   @override
   State<AlarmOverlayScreen> createState() => _AlarmOverlayScreenState();
@@ -39,6 +43,17 @@ class _AlarmOverlayScreenState extends State<AlarmOverlayScreen> {
   bool _isSendingReply = false;
   String? _replyFeedback;
   bool _replyIsError = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final hook = widget.onStartAudioPlayback;
+    if (hook != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) hook();
+      });
+    }
+  }
 
   @override
   void dispose() {

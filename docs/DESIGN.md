@@ -23,7 +23,7 @@ Visual, typographic, component, motion, and accessibility specification for **Sh
 | `textSecondary` | `#635B53` | `#B8AEA3` | Creator attribution, metadata (`>= 4.5:1` contrast) |
 | `borderHairline` | `#E6DED2` | `#36302B` | 1px card/divider strokes |
 | `borderControl` | `#8C8177` | `#7A7269` | Interactive input/button boundaries (`>= 3.0:1` non-text contrast) |
-| `accentPrimary` | `#B84B24` | `#E87D55` | Primary CTA, FAB, active voice waveform (`>= 4.5:1` with `accentPrimaryOn`) |
+| `accentPrimary` | `#B44821` | `#E87D55` | Primary CTA, FAB, active voice waveform (`>= 4.5:1` with `accentPrimaryOn`) |
 | `accentPrimaryOn` | `#FFFFFF` | `#161412` | Text/icons on primary accent |
 | `statusSynced` | `#287051` | `#52B788` | *"Synced to their phone ✓"* badge |
 | `statusWarning` | `#9E5914` | `#E09F3E` | *"Waiting for connection..."* / *"Pending approval"* |

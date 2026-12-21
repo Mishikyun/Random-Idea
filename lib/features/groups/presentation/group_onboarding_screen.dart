@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/onboarding_step_header.dart';
 import '../../../core/widgets/tactile_pressable.dart';
 
 /// Create a Group, join via `XXXX-XXXX` invite code, or skip to Personal Dailies.
@@ -84,6 +85,8 @@ class _GroupOnboardingScreenState extends State<GroupOnboardingScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              const OnboardingStepHeader(currentStep: 2),
+              const SizedBox(height: AppSpacing.s5),
               Semantics(
                 header: true,
                 child: Text(
@@ -97,63 +100,90 @@ class _GroupOnboardingScreenState extends State<GroupOnboardingScreen> {
                 style: typography.bodyBase.copyWith(color: colors.textSecondary),
               ),
               const SizedBox(height: AppSpacing.s5),
-              TextField(
-                controller: _groupNameController,
-                maxLength: 60,
-                enabled: !_isBusy,
-                textInputAction: TextInputAction.done,
-                onSubmitted: (_) => _runCreate(),
-                decoration: InputDecoration(
-                  labelText: 'New Group name',
-                  hintText: 'Home & Us',
-                  errorText: _createErrorText,
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.s4),
+                decoration: BoxDecoration(
+                  color: colors.bgSurface,
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                  border: Border.all(color: colors.borderHairline),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextField(
+                      controller: _groupNameController,
+                      maxLength: 60,
+                      enabled: !_isBusy,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _runCreate(),
+                      decoration: InputDecoration(
+                        labelText: 'New Group name',
+                        hintText: 'Home & Us',
+                        errorText: _createErrorText,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.s2),
+                    TactilePressable(
+                      onPressed: _isBusy ? null : _runCreate,
+                      backgroundColor: colors.accentPrimary,
+                      semanticLabel:
+                          _isBusy ? 'Creating Group' : 'Create Group',
+                      child: _isBusy
+                          ? SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: colors.accentPrimaryOn,
+                              ),
+                            )
+                          : Text(
+                              'Create Group',
+                              style: typography.bodyBase.copyWith(
+                                color: colors.accentPrimaryOn,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.s2),
-              TactilePressable(
-                onPressed: _isBusy ? null : _runCreate,
-                backgroundColor: colors.accentPrimary,
-                semanticLabel: _isBusy ? 'Creating Group' : 'Create Group',
-                child: _isBusy
-                    ? SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: colors.accentPrimaryOn,
-                        ),
-                      )
-                    : Text(
-                        'Create Group',
+              const SizedBox(height: AppSpacing.s4),
+              Container(
+                padding: const EdgeInsets.all(AppSpacing.s4),
+                decoration: BoxDecoration(
+                  color: colors.bgSurface,
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                  border: Border.all(color: colors.borderHairline),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextField(
+                      controller: _inviteCodeController,
+                      enabled: !_isBusy,
+                      textCapitalization: TextCapitalization.characters,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _runJoin(),
+                      decoration: InputDecoration(
+                        labelText: 'Invite code (XXXX-XXXX)',
+                        hintText: 'ABCD-2345',
+                        errorText: _joinErrorText,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.s3),
+                    TactilePressable(
+                      onPressed: _isBusy ? null : _runJoin,
+                      backgroundColor: colors.bgSurfaceElevated,
+                      side: BorderSide(color: colors.borderControl),
+                      child: Text(
+                        'Join Group',
                         style: typography.bodyBase.copyWith(
-                          color: colors.accentPrimaryOn,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-              ),
-              const SizedBox(height: AppSpacing.s6),
-              TextField(
-                controller: _inviteCodeController,
-                enabled: !_isBusy,
-                textCapitalization: TextCapitalization.characters,
-                textInputAction: TextInputAction.done,
-                onSubmitted: (_) => _runJoin(),
-                decoration: InputDecoration(
-                  labelText: 'Invite code (XXXX-XXXX)',
-                  hintText: 'ABCD-2345',
-                  errorText: _joinErrorText,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s3),
-              TactilePressable(
-                onPressed: _isBusy ? null : _runJoin,
-                backgroundColor: colors.bgSurface,
-                side: BorderSide(color: colors.borderControl),
-                child: Text(
-                  'Join Group',
-                  style: typography.bodyBase.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                    ),
+                  ],
                 ),
               ),
               if (_createErrorText != null || _joinErrorText != null)
@@ -162,7 +192,7 @@ class _GroupOnboardingScreenState extends State<GroupOnboardingScreen> {
                   liveRegion: true,
                   child: const SizedBox.shrink(),
                 ),
-              const SizedBox(height: AppSpacing.s6),
+              const SizedBox(height: AppSpacing.s5),
               TactilePressable(
                 onPressed: _isBusy ? null : widget.onSkipToPersonal,
                 child: Text(

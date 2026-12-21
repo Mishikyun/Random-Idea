@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/onboarding_step_header.dart';
 import '../../../core/widgets/tactile_pressable.dart';
 
 /// Captures display name and designates this phone as the Member's Active Alarm Device.
@@ -84,6 +85,8 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      const OnboardingStepHeader(currentStep: 1),
+                      const SizedBox(height: AppSpacing.s5),
                       Semantics(
                         header: true,
                         child: Text(
@@ -92,17 +95,26 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.s4),
-                      TextField(
-                        controller: _nameController,
-                        textCapitalization: TextCapitalization.words,
-                        textInputAction: TextInputAction.done,
-                        maxLength: 50,
-                        enabled: !_isSaving,
-                        onSubmitted: (_) => _submit(),
-                        decoration: InputDecoration(
-                          labelText: 'Display name',
-                          hintText: 'Alex',
-                          errorText: _fieldErrorText,
+                      Container(
+                        padding: const EdgeInsets.all(AppSpacing.s4),
+                        decoration: BoxDecoration(
+                          color: colors.bgSurface,
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.radiusLg),
+                          border: Border.all(color: colors.borderHairline),
+                        ),
+                        child: TextField(
+                          controller: _nameController,
+                          textCapitalization: TextCapitalization.words,
+                          textInputAction: TextInputAction.done,
+                          maxLength: 50,
+                          enabled: !_isSaving,
+                          onSubmitted: (_) => _submit(),
+                          decoration: InputDecoration(
+                            labelText: 'Display name',
+                            hintText: 'Alex',
+                            errorText: _fieldErrorText,
+                          ),
                         ),
                       ),
                       const SizedBox(height: AppSpacing.s3),
@@ -115,20 +127,33 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                 BorderRadius.circular(AppSpacing.radiusLg),
                             border: Border.all(color: colors.borderHairline),
                           ),
-                          child: Column(
+                          child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                'Active Alarm Device',
-                                style: typography.labelBadge.copyWith(
-                                  color: colors.textPrimary,
-                                ),
+                              Icon(
+                                Icons.smartphone_rounded,
+                                size: 20,
+                                color: colors.accentPrimary,
                               ),
-                              const SizedBox(height: AppSpacing.s1),
-                              Text(
-                                '${widget.deviceName} • Timezone: ${widget.detectedTimezone}',
-                                style: typography.bodyBase.copyWith(
-                                  color: colors.textSecondary,
+                              const SizedBox(width: AppSpacing.s3),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Active Alarm Device',
+                                      style: typography.labelBadge.copyWith(
+                                        color: colors.textPrimary,
+                                      ),
+                                    ),
+                                    const SizedBox(height: AppSpacing.s1),
+                                    Text(
+                                      '${widget.deviceName} • Timezone: ${widget.detectedTimezone}',
+                                      style: typography.bodyBase.copyWith(
+                                        color: colors.textSecondary,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                             ],

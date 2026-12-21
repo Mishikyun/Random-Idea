@@ -36,6 +36,22 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colors.bgCanvas,
       dividerColor: colors.borderHairline,
+      appBarTheme: AppBarTheme(
+        backgroundColor: colors.bgCanvas,
+        foregroundColor: colors.textPrimary,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
+        elevation: 0,
+      ),
+      cardTheme: CardThemeData(
+        color: colors.bgSurface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          side: BorderSide(color: colors.borderHairline),
+        ),
+      ),
       textTheme: TextTheme(
         headlineMedium: typography.screenTitle,
         titleMedium: typography.cardTitle,
@@ -46,6 +62,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: colors.bgSurfaceElevated,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.s4,
+          vertical: 14,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
           borderSide: BorderSide(color: colors.borderControl),

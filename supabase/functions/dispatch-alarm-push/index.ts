@@ -171,8 +171,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
         .eq('id', daily.created_by)
         .single();
 
+      let dispatched = 0;
+      let failed = 0;
       if (creator?.fcm_token && fcmProjectId && fcmAccessToken) {
-        await fetch(`https://fcm.googleapis.com/v1/projects/${fcmProjectId}/messages:send`, {
+        const fcmRes = await fetch(`https://fcm.googleapis.com/v1/projects/${fcmProjectId}/messages:send`, {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${fcmAccessToken}`,
@@ -192,10 +194,15 @@ Deno.serve(async (req: Request): Promise<Response> => {
             },
           }),
         });
+        if (fcmRes.ok) {
+          dispatched = 1;
+        } else {
+          failed = 1;
+        }
       }
 
-      return new Response(JSON.stringify({ dispatched: creator?.fcm_token ? 1 : 0 }), {
-        status: 200,
+      return new Response(JSON.stringify({ dispatched, failed }), {
+        status: failed > 0 ? 502 : 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
@@ -237,44 +244,52 @@ Deno.serve(async (req: Request): Promise<Response> => {
       .in('id', remoteUserIds);
 
     let dispatched = 0;
+    let failed = 0;
+    let skippedUnconfigured = 0;
     for (const target of targets ?? []) {
       if (!target.fcm_token || !target.active_device_id) continue;
-      if (fcmProjectId && fcmAccessToken) {
-        await fetch(`https://fcm.googleapis.com/v1/projects/${fcmProjectId}/messages:send`, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${fcmAccessToken}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            message: {
-              token: target.fcm_token,
-              android: { priority: 'high' },
-              apns: {
-                headers: { 'apns-push-type': 'background', 'apns-priority': '5' },
-                payload: { aps: { 'content-available': 1 } },
-              },
-              data: {
-                mode: 'alarm_relay',
-                action,
-                daily_id: daily.id,
-                group_id: daily.group_id,
-                created_by: daily.created_by ?? '',
-                alarm_type: daily.alarm_type,
-                scheduled_at: daily.scheduled_at,
-                is_essential: String(Boolean(daily.is_essential)),
-                voice_clip_path: daily.voice_clip_path ?? '',
-                signed_clip_url: signedClipUrl,
-              },
-            },
-          }),
-        });
+      if (!fcmProjectId || !fcmAccessToken) {
+        skippedUnconfigured++;
+        continue;
       }
-      dispatched++;
+      const fcmRes = await fetch(`https://fcm.googleapis.com/v1/projects/${fcmProjectId}/messages:send`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${fcmAccessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: {
+            token: target.fcm_token,
+            android: { priority: 'high' },
+            apns: {
+              headers: { 'apns-push-type': 'background', 'apns-priority': '5' },
+              payload: { aps: { 'content-available': 1 } },
+            },
+            data: {
+              mode: 'alarm_relay',
+              action,
+              daily_id: daily.id,
+              group_id: daily.group_id,
+              created_by: daily.created_by ?? '',
+              alarm_type: daily.alarm_type,
+              scheduled_at: daily.scheduled_at,
+              is_essential: String(Boolean(daily.is_essential)),
+              voice_clip_path: daily.voice_clip_path ?? '',
+              signed_clip_url: signedClipUrl,
+            },
+          },
+        }),
+      });
+      if (fcmRes.ok) {
+        dispatched++;
+      } else {
+        failed++;
+      }
     }
 
-    return new Response(JSON.stringify({ dispatched, action }), {
-      status: 200,
+    return new Response(JSON.stringify({ dispatched, failed, skipped_unconfigured: skippedUnconfigured, action }), {
+      status: dispatched === 0 && failed > 0 ? 502 : 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch {
